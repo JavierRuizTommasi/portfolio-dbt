@@ -1,0 +1,64 @@
+version: 2
+
+sources:
+  - name: ventas_raw
+    schema: raw
+    description: "Datos originales de ventas."
+    tables:
+      - name: ventas
+        description: "Una fila por línea de venta."
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+          - name: fecha
+            data_tests:
+              - not_null
+          - name: producto
+            data_tests:
+              - not_null
+          - name: cantidad
+            data_tests:
+              - not_null
+          - name: precio_unitario
+            data_tests:
+              - not_null
+
+models:
+  - name: stg_ventas
+    description: "Limpia y normaliza las ventas originales."
+
+  - name: dim_productos
+    description: "Catálogo con una fila por producto."
+    columns:
+      - name: producto
+        description: "Nombre del producto; identifica de forma única cada fila."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_ventas
+    description: "Detalle de ventas; cada fila representa una línea de venta."
+    columns:
+      - name: venta_id
+        description: "Identificador único de la línea de venta."
+        data_tests:
+          - unique
+          - not_null
+      - name: fecha
+        description: "Fecha de la venta."
+      - name: producto
+        description: "Producto vendido; se relaciona con el dim_productos."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_productos')
+                field: producto
+      - name: cantidad
+        description: "Unidades vendidas en la línea."
+      - name: precio_unitario
+        description: "Precio por unidad."
+      - name: importe
+        description: "Importe de la línea: cantidad por precio unitario."

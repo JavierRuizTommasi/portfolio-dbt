@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: ventas_por_producto
+    description: "Unidades e importe vendido por producto."
+    columns:
+      - name: producto
+        data_tests:
+          - not_null
+          - unique
+      - name: unidades_vendidas
+        data_tests:
+          - not_null
+      - name: total_vendido
+        data_tests:
+          - not_null

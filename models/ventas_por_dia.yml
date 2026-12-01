@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: ventas_por_dia
+    columns:
+      - name: fecha
+        data_tests:
+          - not_null
+          - unique
+      - name: unidades_vendidas
+        data_tests:
+          - not_null
+      - name: total_vendido
+        data_tests:
+          - not_null
