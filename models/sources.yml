@@ -60,6 +60,12 @@ models:
           - not_null
       - name: fecha
         description: "Fecha de la venta."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_fecha')
+                field: fecha      
       - name: producto
         description: "Producto vendido; se relaciona con el dim_productos."
         data_tests:
@@ -74,3 +80,12 @@ models:
         description: "Precio por unidad."
       - name: importe
         description: "Importe de la línea: cantidad por precio unitario."
+
+  - name: dim_fecha
+    description: "Calendario con una fila por cada fecha de las ventas."
+    columns:
+      - name: fecha
+        description: "Fecha única del calendario."
+        data_tests:
+          - unique
+          - not_null

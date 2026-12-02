@@ -29,6 +29,7 @@ Power BI
 |-----------------------|-----------------------------------------------------------------|
 | `stg_ventas`          | Limpia los datos originales y calcula el importe de cada línea. |
 | `dim_productos`       | Catálogo con una fila por producto.                             |
+| `dim_fecha`           | Calendario con una fila por cada fecha de venta.                |
 | `fact_ventas`         | Detalle de las ventas, con una fila por línea de venta.         |
 | `ventas_por_producto` | Resumen de unidades e importe vendido por producto.             |
 | `ventas_por_dia`      | Resumen de unidades e importe vendido por fecha.                |
