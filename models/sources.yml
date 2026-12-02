@@ -28,7 +28,19 @@ sources:
 models:
   - name: stg_ventas
     description: "Limpia y normaliza las ventas originales."
-
+    columns:
+      - name: id
+        description: "Identificador único de la línea de venta."
+      - name: fecha
+        description: "Fecha en que se realizó la venta."
+      - name: producto
+        description: "Nombre del producto vendido."
+      - name: cantidad
+        description: "Unidades vendidas en la línea."
+      - name: precio_unitario
+        description: "Precio de una unidad del producto."
+      - name: importe
+        description: "Importe de la línea, calculado como cantidad por precio unitario."
   - name: dim_productos
     description: "Catálogo con una fila por producto."
     columns:
